@@ -33,8 +33,13 @@ feature/streamlit - Streamlit (возможно уточнение);
 Для подключения к S3 нужны актуальные ACCESS_KEY, KEY_ID. Их необходимо задать в - (будет уточнено). Данные из S3 необходимы для обучения модели.
 
 # Команды запуска (будут уточнены): 
+
 conda create -n mlops26_UD python=3.11 -y 
+
 conda activate mlops26_UD
+
 conda install jupyterlab ipykernel pandas boto3 -y
+
 conda install numpy -y
+
 python -m ipykernel install --user --name mlops26_UD
