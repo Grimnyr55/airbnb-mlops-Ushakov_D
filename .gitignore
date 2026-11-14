@@ -1,0 +1,23 @@
+# Окружения
+.venv/
+venv/
+
+# Кэш
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+
+# Секреты
+.env
+.env.*
+secretkeys.py
+
+# Временные файлы
+temp/
+*.tmp
+*.log
+*.bak
+
+# Данные
+data/
+*.db
