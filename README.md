@@ -29,7 +29,7 @@ neighbourhood_cleansed (str) - район, геокодированный по �
 
 property_type (str) - тип недвижимости, выбранный владельцем. В этом поле хозяева указывают, что их жилье относится к отелям или мини-гостиницам типа «постель и завтрак».;
 
-room_type (str) - тип комнаты (Весь дом, Отдельные комнаты, Комнаты на несколько человек);
+room_type (str) - тип комнаты;
 
 price (float64) - цена за день в местной валюте;
 
@@ -70,5 +70,9 @@ conda install jupyterlab ipykernel pandas boto3 -y
 conda install numpy -y
 
 conda install python-dotenv -y
+
+conda install scikit-learn -y
+
+conda install matplotlib -y   
 
 python -m ipykernel install --user --name mlops26_UD
