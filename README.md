@@ -73,6 +73,8 @@ conda install python-dotenv -y
 
 conda install scikit-learn -y
 
-conda install matplotlib -y   
+conda install matplotlib -y
+
+conda install xgboost -y
 
 python -m ipykernel install --user --name mlops26_UD
