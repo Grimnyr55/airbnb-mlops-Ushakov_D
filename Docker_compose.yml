@@ -1,0 +1,9 @@
+name: part_4_docker_batch_model_training
+services:
+  train:
+    image: python 3.11
+    ports:
+      - 5001:5001
+    env_file: .env
+    volumes:
+      - ./artifacts:/artifacts
