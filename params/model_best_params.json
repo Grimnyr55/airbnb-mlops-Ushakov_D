@@ -1,0 +1,1 @@
+{"model__max_depth": 25, "model__min_samples_leaf": 2, "model__n_estimators": 300, "model__random_state": 52}
