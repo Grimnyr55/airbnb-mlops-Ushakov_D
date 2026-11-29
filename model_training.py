@@ -1,6 +1,7 @@
 """Обучаем и сохраняем Pipeline - для использования в рамках контейнера
 
-Запуск: см. README.md
+Зависимости: см. README.md и requirements.txt
+Запуск: python model_training.py
 По итогу выполнения скрипта выведутся метрики модели на тестовых данных и сама модель сохраниться в файл model.pkl
 """
 
@@ -8,7 +9,6 @@ from pathlib import Path
 import boto3
 import pandas as pd
 import numpy as np
-from botocore.exceptions import BotoCoreError, ClientError
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler, TargetEncoder, FunctionTransformer
 from sklearn.pipeline import Pipeline
@@ -35,29 +35,6 @@ def read_s3_csv(s3, bucket, key):
     read_s3_csv = pd.read_csv(response['Body'])
     return(read_s3_csv)
 
-def read_data(s3, bucket, key, local_path = (BASE_DIRECTORY / 'data/train.csv')): # Подумай, возможно лучше убрать
-    try:
-       read_s3_csv(s3, bucket, key)
-    except BotoCoreError:
-       if local_path:
-          print('BotoCoreError - переходим к локальному файлу')
-          return(pd.read_csv(local_path))
-       else:
-          raise BotoCoreError()     
-    except ClientError:
-       if local_path:
-          print('ClientError - переходим к локальному файлу')
-          return(pd.read_csv(local_path))
-       else:
-          raise ClientError()         
-    except OSError:
-        if local_path:
-          print('OSError - переходим к локальному файлу')
-          return(pd.read_csv(local_path))
-        else:
-          raise OSError()        
-    return(read_s3_csv(s3, bucket, key))
-
 def get_new_feature(df):
     
     res_df = df.copy()
@@ -78,10 +55,12 @@ def get_model_metrics(model_name, predictions, real_answers):
     return res
 
 def main():
+    # Получим переданные в скрипт параметры через Argparser
     parser = argparse.ArgumentParser(description = 'Сформировать и обучить выбранный Pipeline')
     parser.add_argument("--params", default = './params/model_best_params.json')
     parser.add_argument("--output-dir", default = './artifacts')
     args = parser.parse_args()
+    
     # Загружаем данные из S3
     load_dotenv('sec_keys.env')
     KEY_ID = os.getenv('KEY_ID')
@@ -98,7 +77,7 @@ def main():
         region_name="ru-central1",
     )
     
-    df_s3 = read_data(s3, S3_BUCKET, S3_KEY)
+    df_s3 = read_s3_csv(s3, S3_BUCKET, S3_KEY)
     # Разделяем данные на обучающую, валидационную и тестовую выборки
     X = df_s3.drop(columns = ['price', 'listing_id'])
     groups = df_s3['listing_id']
@@ -166,6 +145,7 @@ def main():
     
     # Выгрузим итоговую модель
     output = Path(args.output_dir)
+    Path(output).mkdir(exist_ok = True)
     itog_model_path = (output / 'model.pkl')
     with itog_model_path.open('wb') as model_file:
         pickle.dump(itog_pipe, model_file)
