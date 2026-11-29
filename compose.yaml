@@ -1,0 +1,9 @@
+name: part_4_docker_batch_model_training
+services:
+  train:
+    build: .
+    env_file: sec_keys.env
+    volumes:
+      - artifacts:/artifacts
+volumes:
+  artifacts:
