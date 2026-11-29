@@ -2,7 +2,7 @@
 
 Зависимости: см. README.md и requirements.txt
 Запуск: python model_training.py
-По итогу выполнения скрипта выведутся метрики модели на тестовых данных и сама модель сохраниться в файл model.pkl
+По итогу выполнения скрипта выведутся метрики модели на тестовых данных и сама модель сохраниться в файл model.pkl в нужную директорию
 """
 
 from pathlib import Path
@@ -25,8 +25,6 @@ from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error,
 import json
 import pickle
 import argparse
-
-BASE_DIRECTORY = Path(__file__).resolve().parent
 
 # Объявим нужные функции
 def read_s3_csv(s3, bucket, key):

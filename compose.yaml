@@ -4,4 +4,6 @@ services:
     build: .
     env_file: sec_keys.env
     volumes:
-      - ./artifacts:/artifacts
+      - artifacts:/artifacts
+volumes:
+  artifacts:
