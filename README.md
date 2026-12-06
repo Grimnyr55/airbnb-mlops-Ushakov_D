@@ -75,19 +75,22 @@ conda install matplotlib -y
 
 conda install xgboost -y
 
-python -m ipykernel install --user --name mlops26_UD
-
 conda install fastapi -y
 
 conda install pydantic -y
 
 conda install uvicorn -y
 
+python -m ipykernel install --user --name mlops26_UD
+
 # Пример запроса
-{
+'''bash
+curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
+'''
+example_zapr.json = {
     "snapshot_date": "2026-12-06",
-    "latitude": 54.65,
-    "longitude": 90.12,
+    "latitude": 52.65,
+    "longitude": -0.12,
     "accommodates": 2,
     "bathrooms": 5,
     "bedrooms": 4,
