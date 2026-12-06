@@ -10,7 +10,6 @@ import os
 @asynccontextmanager
 async def lifespan(app):
 
-    PATH_MODEL = Path(PATH_MODEL)
     with PATH_MODEL.open("rb") as file:
         app.state.model = pickle.load(file)
     yield

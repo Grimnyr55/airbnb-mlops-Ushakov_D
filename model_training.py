@@ -120,7 +120,7 @@ def main():
     ])
     
     # Получим гиперпараметры
-    params_dir = Path(PATH_MODEL)
+    params_dir = Path(args.params)
     with open(params_dir, 'r') as param_file:
         best_params = json.load(param_file)
         
@@ -133,10 +133,9 @@ def main():
     itog_pipe.fit(X_train, y_train)
     
     # Выгрузим итоговую модель
-    output = Path(args.output_dir)
-    Path(output).mkdir(exist_ok = True)
-    itog_model_path = (output / 'model.pkl')
-    with itog_model_path.open('wb') as model_file:
+    output = Path(PATH_MODEL)
+    output.parent.mkdir(parents = True, exist_ok = True)
+    with output.open('wb') as model_file:
         pickle.dump(itog_pipe, model_file)
     
     print('Оценка обученной модели на тестовых данных:')

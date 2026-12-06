@@ -4,6 +4,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.train
+    environment:
+      PATH_MODEL: /artifacts/model.pkl
     env_file: sec_keys.env
     volumes:
       - artifacts:/artifacts
