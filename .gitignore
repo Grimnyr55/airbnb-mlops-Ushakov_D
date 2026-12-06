@@ -21,6 +21,7 @@ temp/
 # Данные
 data/
 *.db
+example_zapr.json
 
 # Модели
 *.pkl
