@@ -83,7 +83,7 @@ conda install pydantic -y
 
 conda install uvicorn -y
 
-conda install mlflow -y  
+conda install mlflow -y
 
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
