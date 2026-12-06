@@ -7,7 +7,7 @@ Inside Airbnb London;
 
 listing_id (int64) - уникальный ИД объявления;
 
-snapshot_date (str) - дата в календаре объявления (вроде как);
+snapshot_date (str) - дата в календаре объявления;
 
 latitude (float64) - широта. Для определения широты и долготы используется проекция Всемирной геодезической системы (WGS84);
 
@@ -35,7 +35,7 @@ price (float64) - цена за день в местной валюте;
 Формирование полноценного Docker Compose с реализацией Docker API.
 
 
-# Стуруктура:
+# Стуруктура (этапы разработки):
 
 feature/training - Получение данных и первичное обучение модели;
 
@@ -43,23 +43,23 @@ feature/pipeline - Перенос модели и предобработки в 
 
 feature/docker-batch - Перенос обучения модели в Python-скрипт и формирование Docker контейнера;
 
-feature/docker-api - Docker API и Docker Compose (возможно уточнение);
+feature/docker-api - Docker API и Docker Compose;
 
-feature/mlflow - Эксперименты с MLflow (возможно уточнение);
+feature/mlflow - Эксперименты с MLflow;
 
-feature/tests - Тестирование (возможно уточнение);
+feature/tests - Тестирование;
 
-feature/ci - CI: GitHub Actions (возможно уточнение);
+feature/ci - CI: GitHub Actions;
 
-feature/(str)eamlit - (str)eamlit (возможно уточнение);
+feature/streamlit - streamlit;
 
 
 # Подключение к данным и настройки S3:
 Данные для обучения модели (Inside Airbnb London) хранятся на учебном S3.
 
-Для подключения к S3 нужны актуальные ACCESS_KEY, SECRET_KEY, S3_BUCKET, S3_KEY, ENDPOINT_URL. Они хранятся в окружении, в специальном файле sec_keys.env (его необходимо создать и заполнить соответствующими реквизитами).
+Для подключения к S3 нужны актуальные ACCESS_KEY, SECRET_KEY, S3_BUCKET, S3_KEY, ENDPOINT_URL. В рамках проекта они хранятся в окружении, в специальном файле sec_keys.env (его необходимо создать и заполнить соответствующими реквизитами локально).
 
-# Команды запуска: 
+# Команды запуска (см. requirements.txt): 
 
 conda create -n mlops26_UD python=3.11 -y 
 
@@ -83,6 +83,8 @@ conda install pydantic -y
 
 conda install uvicorn -y
 
+(или, лучше устновить библиотеки через - pip install -r requirements.txt)
+
 python -m ipykernel install --user --name mlops26_UD
 
 docker compose up --build
@@ -91,16 +93,4 @@ docker compose up --build
 ```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
 ```
-example_zapr.json = {
-    "snapshot_date": "2026-12-06",
-    "latitude": 52.65,
-    "longitude": -0.12,
-    "accommodates": 2,
-    "bathrooms": 5,
-    "bedrooms": 4,
-    "beds": 4,
-    "minimum_nights": 17,
-    "neighbourhood_cleansed": "Croydon",
-    "property_type": "Entire home",
-    "room_type": "Entire home/apt" 
-}
+example_zapr.json - есть в самом репозитории
