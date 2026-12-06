@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 from pathlib import Path
 import pandas as pd
-from features_config import get_new_feature, PATH_MODEL
+from features_config import PATH_MODEL
 import os
 
 @asynccontextmanager

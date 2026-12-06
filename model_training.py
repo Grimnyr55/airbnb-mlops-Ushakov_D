@@ -25,7 +25,7 @@ from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error,
 import json
 import pickle
 import argparse
-from features_config import get_new_feature, PATH_MODEL
+from features_config import PATH_MODEL
 
 # Объявим нужные функции
 def read_s3_csv(s3, bucket, key):
@@ -72,32 +72,29 @@ def main():
     groups = df_s3['listing_id']
     y = df_s3['price']
 
-    group_split = GroupShuffleSplit(n_splits = 1, test_size = 0.4, random_state = 52)
+    df_s3['snapshot_date'] = pd.to_datetime(df_s3['snapshot_date'])
 
-    train_idx, rest_idx = next(group_split.split(X, y, groups))
+    train = df_s3[df_s3['snapshot_date'].dt.month == 3]
+    X_train = train.drop(columns = ['price', 'listing_id'])
+    y_train = train['price']
 
-    X_train, y_train = X.iloc[train_idx], y.iloc[train_idx]
-    X_rest, y_rest = X.iloc[rest_idx], y.iloc[rest_idx]
+    valid = df_s3[df_s3['snapshot_date'].dt.month == 6]
+    X_valid = valid.drop(columns = ['price', 'listing_id'])
+    y_valid = valid['price']
 
-    group_split_rest = groups.iloc[rest_idx]
-
-    Group_split_rest = GroupShuffleSplit(n_splits = 1, test_size = 0.5, random_state = 52)
-
-    test_idx, val_idx = next(Group_split_rest.split(X_rest, y_rest, group_split_rest))
-
-    X_val, y_val = X_rest.iloc[val_idx], y_rest.iloc[val_idx]
-    X_test, y_test = X_rest.iloc[test_idx], y_rest.iloc[test_idx]
+    test = df_s3[df_s3['snapshot_date'].dt.month == 9]
+    X_test = test.drop(columns = ['price', 'listing_id'])
+    y_test = test['price']
     
     # Формируем Pipeline предобработки
-    X_train_form = get_new_feature(X_train)
-    chisl_priznaki = X_train_form.select_dtypes(include = ['float64', 'int64']).columns
+    chisl_priznaki = X_train.select_dtypes(include = ['float64', 'int64']).columns
     chisl_obr_pipeline = Pipeline([
         ('chisl_propusk', SimpleImputer(strategy = 'median')),
         ('chisl_obr', StandardScaler())
     ])
 
-    cols_to_encode = X_train_form.select_dtypes(include = ['str', 'category']).nunique().loc[lambda x: x > 5].index.to_list()
-    cols_to_OHE = X_train_form.select_dtypes(include = ['str', 'category']).nunique().loc[lambda x: x <= 5].index.to_list()
+    cols_to_encode = X_train.select_dtypes(include = ['str', 'category']).nunique().loc[lambda x: x > 5].index.to_list()
+    cols_to_OHE = X_train.select_dtypes(include = ['str', 'category']).nunique().loc[lambda x: x <= 5].index.to_list()
 
     text_obr_te_pipeline = Pipeline([
         ('text_propusk', SimpleImputer(strategy = 'constant', fill_value = 'no data')),
@@ -111,7 +108,6 @@ def main():
     ])
 
     full_obr_pipeline = Pipeline([
-        ('new_features', FunctionTransformer(get_new_feature)),
         ('obr_pipeline', ColumnTransformer([
         ('chisl_obr', chisl_obr_pipeline, chisl_priznaki),
         ('text_obr_te', text_obr_te_pipeline, cols_to_encode),
