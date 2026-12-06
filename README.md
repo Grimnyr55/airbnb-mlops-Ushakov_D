@@ -81,4 +81,19 @@ conda install fastapi -y
 
 conda install pydantic -y
 
+conda install uvicorn -y
+
 # Пример запроса
+{
+    "snapshot_date": "2026-12-06",
+    "latitude": 84.65,
+    "longitude": 161.12,
+    "accommodates": 5,
+    "bathrooms": 3,
+    "bedrooms": 2,
+    "beds": 2,
+    "minimum_nights": 7,
+    "neighbourhood_cleansed": "Croydon",
+    "property_type": "Entire home",
+    "room_type": "Entire home/apt" 
+}
