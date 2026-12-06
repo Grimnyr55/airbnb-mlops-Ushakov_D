@@ -55,7 +55,7 @@ feature/(str)eamlit - (str)eamlit (возможно уточнение);
 
 
 # Настройки S3:
-Для подключения к S3 нужны актуальные ACCESS_KEY, KEY_ID, S3_BUCKET, S3_KEY, ENDPOINT_URL. Их необходимо взять из окружения. Данные из S3 необходимы для обучения модели.
+Для подключения к S3 нужны актуальные ACCESS_KEY, KEY_ID, S3_BUCKET, S3_KEY, ENDPOINT_URL. Их необходимо взять из окружения из специального файла sec_keys.env. Данные из S3 необходимы для обучения модели.
 
 # Команды запуска: 
 
@@ -83,10 +83,12 @@ conda install uvicorn -y
 
 python -m ipykernel install --user --name mlops26_UD
 
+docker compose up --build
+
 # Пример запроса
-'''bash
+```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
-'''
+```
 example_zapr.json = {
     "snapshot_date": "2026-12-06",
     "latitude": 52.65,
