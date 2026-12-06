@@ -1,9 +1,26 @@
 name: part_4_docker_batch_model_training
 services:
   train:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    environment:
+      PATH_MODEL: /artifacts/model.pkl
     env_file: sec_keys.env
     volumes:
       - artifacts:/artifacts
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      PATH_MODEL: /artifacts/model.pkl
+    volumes:
+      - artifacts:/artifacts:ro
+    ports:
+      - "127.0.0.1:9052:9991"
+    depends_on:
+      train:
+        condition: service_completed_successfully
 volumes:
   artifacts:

@@ -3,11 +3,11 @@
 
 
 # Данные
-Inside Airbnb (интерпретация признаков применрая);
+Inside Airbnb London;
 
 listing_id (int64) - уникальный ИД объявления;
 
-snapshot_date (str) - дата в календаре объявления (вроде как);
+snapshot_date (str) - дата в календаре объявления;
 
 latitude (float64) - широта. Для определения широты и долготы используется проекция Всемирной геодезической системы (WGS84);
 
@@ -25,17 +25,17 @@ minimum_nights (float64) - минимальное количество ноче�
 
 neighbourhood_cleansed (str) - район, геокодированный по широте и долготе, сопоставляется с районами, определенными с помощью открытых или общедоступных цифровых шейп-файлов;
 
-property_type (str) - тип недвижимости, выбранный владельцем. В этом поле хозяева указывают, что их жилье относится к отелям или мини-гостиницам типа «постель и завтрак».;
+property_type (str) - тип недвижимости, выбранный владельцем. В этом поле хозяева указывают, что их жилье относится к отелям или мини-гостиницам типа «постель и завтрак»;
 
 room_type (str) - тип комнаты;
 
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Формирование Докер-контейнера для обучения модели.
+Формирование полноценного Docker Compose с реализацией Docker API.
 
 
-# Стуруктура:
+# Стуруктура (этапы разработки):
 
 feature/training - Получение данных и первичное обучение модели;
 
@@ -43,21 +43,23 @@ feature/pipeline - Перенос модели и предобработки в 
 
 feature/docker-batch - Перенос обучения модели в Python-скрипт и формирование Docker контейнера;
 
-feature/docker-api - Docker API и Docker Compose (возможно уточнение);
+feature/docker-api - Docker API и Docker Compose;
 
-feature/mlflow - Эксперименты с MLflow (возможно уточнение);
+feature/mlflow - Эксперименты с MLflow;
 
-feature/tests - Тестирование (возможно уточнение);
+feature/tests - Тестирование;
 
-feature/ci - CI: GitHub Actions (возможно уточнение);
+feature/ci - CI: GitHub Actions;
 
-feature/(str)eamlit - (str)eamlit (возможно уточнение);
+feature/streamlit - streamlit;
 
 
-# Настройки S3:
-Для подключения к S3 нужны актуальные ACCESS_KEY, KEY_ID, S3_BUCKET, S3_KEY, ENDPOINT_URL. Их необходимо взять из окружения. Данные из S3 необходимы для обучения модели.
+# Подключение к данным и настройки S3:
+Данные для обучения модели (Inside Airbnb London) хранятся на учебном S3.
 
-# Команды запуска (будут уточнены): 
+Для подключения к S3 нужны актуальные ACCESS_KEY, SECRET_KEY, S3_BUCKET, S3_KEY, ENDPOINT_URL. В рамках проекта они хранятся в окружении, в специальном файле sec_keys.env (его необходимо создать и заполнить соответствующими реквизитами локально).
+
+# Команды запуска (см. requirements.txt): 
 
 conda create -n mlops26_UD python=3.11 -y 
 
@@ -75,4 +77,20 @@ conda install matplotlib -y
 
 conda install xgboost -y
 
+conda install fastapi -y
+
+conda install pydantic -y
+
+conda install uvicorn -y
+
+(или, лучше устновить библиотеки через - pip install -r requirements.txt)
+
 python -m ipykernel install --user --name mlops26_UD
+
+docker compose up --build
+
+# Пример запроса
+```bash
+curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
+```
+example_zapr.json - есть в самом репозитории
