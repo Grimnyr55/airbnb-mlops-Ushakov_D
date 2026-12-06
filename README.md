@@ -57,7 +57,7 @@ feature/(str)eamlit - (str)eamlit (возможно уточнение);
 # Настройки S3:
 Для подключения к S3 нужны актуальные ACCESS_KEY, KEY_ID, S3_BUCKET, S3_KEY, ENDPOINT_URL. Их необходимо взять из окружения. Данные из S3 необходимы для обучения модели.
 
-# Команды запуска (будут уточнены): 
+# Команды запуска: 
 
 conda create -n mlops26_UD python=3.11 -y 
 
@@ -76,3 +76,5 @@ conda install matplotlib -y
 conda install xgboost -y
 
 python -m ipykernel install --user --name mlops26_UD
+
+# Пример запроса
