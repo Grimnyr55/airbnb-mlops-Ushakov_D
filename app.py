@@ -20,7 +20,7 @@ class DataInput(BaseModel):
     model_config = ConfigDict(extra = 'forbid', strict = True)
     snapshot_date: str
     latitude: FiniteFloat = Field(ge = -90, le = 90)
-    longitude: FiniteFloat = Field(ge = 0, le = 180)
+    longitude: FiniteFloat = Field(ge = -180, le = 180)
     accommodates: int = Field(gt = 0)
     bathrooms: FiniteFloat = Field(ge = 0)
     bedrooms: FiniteFloat = Field(ge = 0)
