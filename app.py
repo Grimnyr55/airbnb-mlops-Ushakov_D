@@ -4,13 +4,13 @@ from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, FiniteFloat
 from pathlib import Path
 import pandas as pd
-from features import get_new_feature
+from features_config import get_new_feature, PATH_MODEL
 import os
 
 @asynccontextmanager
 async def lifespan(app):
 
-    PATH_MODEL = Path(os.getenv('PATH_MODEL'))
+    PATH_MODEL = Path(PATH_MODEL)
     with PATH_MODEL.open("rb") as file:
         app.state.model = pickle.load(file)
     yield

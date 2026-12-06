@@ -2,7 +2,9 @@
 # (как было в семинаре)
 
 import pandas as pd
+import os
 
+PATH_MODEL = os.getenv('PATH_MODEL', './artifacts/model.pkl')
 def get_new_feature(df):
     
     res_df = df.copy()

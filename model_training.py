@@ -25,7 +25,7 @@ from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error,
 import json
 import pickle
 import argparse
-from features import get_new_feature
+from features_config import get_new_feature, PATH_MODEL
 
 # Объявим нужные функции
 def read_s3_csv(s3, bucket, key):
@@ -48,7 +48,6 @@ def main():
     # Получим переданные в скрипт параметры через Argparser
     parser = argparse.ArgumentParser(description = 'Сформировать и обучить выбранный Pipeline')
     parser.add_argument("--params", default = './params/model_best_params.json')
-    parser.add_argument("--output-dir", default = './artifacts')
     args = parser.parse_args()
     
     # Загружаем данные из S3
@@ -121,7 +120,7 @@ def main():
     ])
     
     # Получим гиперпараметры
-    params_dir = Path(args.params)
+    params_dir = Path(PATH_MODEL)
     with open(params_dir, 'r') as param_file:
         best_params = json.load(param_file)
         
