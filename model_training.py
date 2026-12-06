@@ -61,8 +61,8 @@ def main():
     s3 = boto3.client(
         "s3",
         endpoint_url=ENDPOINT_URL,
-        aws_access_key_id=SECRET_KEY,
-        aws_secret_access_key=ACCESS_KEY,
+        aws_access_key_id=ACCESS_KEY,
+        aws_secret_access_key=SECRET_KEY,
         region_name="ru-central1",
     )
     
