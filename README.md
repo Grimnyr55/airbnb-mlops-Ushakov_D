@@ -77,4 +77,8 @@ conda install xgboost -y
 
 python -m ipykernel install --user --name mlops26_UD
 
+conda install fastapi -y
+
+conda install pydantic -y
+
 # Пример запроса
