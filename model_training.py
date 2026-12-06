@@ -52,7 +52,7 @@ def main():
     
     # Загружаем данные из S3
     load_dotenv('sec_keys.env')
-    KEY_ID = os.getenv('KEY_ID')
+    SECRET_KEY = os.getenv('SECRET_KEY')
     ACCESS_KEY = os.getenv('ACCESS_KEY')
     S3_BUCKET =  os.getenv('S3_BUCKET')
     S3_KEY = os.getenv('S3_KEY')
@@ -61,17 +61,13 @@ def main():
     s3 = boto3.client(
         "s3",
         endpoint_url=ENDPOINT_URL,
-        aws_access_key_id=KEY_ID,
+        aws_access_key_id=SECRET_KEY,
         aws_secret_access_key=ACCESS_KEY,
         region_name="ru-central1",
     )
     
     df_s3 = read_s3_csv(s3, S3_BUCKET, S3_KEY)
     # Разделяем данные на обучающую, валидационную и тестовую выборки
-    X = df_s3.drop(columns = ['price', 'listing_id'])
-    groups = df_s3['listing_id']
-    y = df_s3['price']
-
     df_s3['snapshot_date'] = pd.to_datetime(df_s3['snapshot_date'])
 
     train = df_s3[df_s3['snapshot_date'].dt.month == 3]
