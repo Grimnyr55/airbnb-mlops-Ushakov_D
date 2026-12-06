@@ -25,6 +25,7 @@ from sklearn.metrics import mean_absolute_error, mean_absolute_percentage_error,
 import json
 import pickle
 import argparse
+from features import get_new_feature
 
 # Объявим нужные функции
 def read_s3_csv(s3, bucket, key):
@@ -32,15 +33,6 @@ def read_s3_csv(s3, bucket, key):
     response = s3.get_object(Bucket = bucket, Key = key)
     read_s3_csv = pd.read_csv(response['Body'])
     return(read_s3_csv)
-
-def get_new_feature(df):
-    
-    res_df = df.copy()
-    res_df['snapshot_date'] = pd.to_datetime(res_df['snapshot_date'])
-    res_df['month'] = res_df['snapshot_date'].dt.month
-    res_df['month'] = res_df['month'].astype('category')
-    res_df = res_df.drop(columns = ['snapshot_date'])
-    return res_df
 
 def get_model_metrics(model_name, predictions, real_answers):
     MAE = mean_absolute_error(real_answers, predictions)
