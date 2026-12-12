@@ -85,6 +85,8 @@ conda install uvicorn -y
 
 conda install mlflow -y
 
+conda install optuna -y
+
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
 python -m ipykernel install --user --name mlops26_UD
