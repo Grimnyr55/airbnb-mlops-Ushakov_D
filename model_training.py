@@ -44,30 +44,9 @@ def get_model_metrics(model_name, predictions, real_answers):
     res = pd.Series(res_dict, name = model_name)
     return res
 
-def main():
-    # Получим переданные в скрипт параметры через Argparser
-    parser = argparse.ArgumentParser(description = 'Сформировать и обучить выбранный Pipeline')
-    parser.add_argument("--params", default = './params/model_best_params.json')
-    args = parser.parse_args()
+# Разделяем данные на обучающую, валидационную и тестовую выборки
+def perform_train_valid_test_split(df_s3):
     
-    # Загружаем данные из S3
-    load_dotenv('sec_keys.env')
-    SECRET_KEY = os.getenv('SECRET_KEY')
-    ACCESS_KEY = os.getenv('ACCESS_KEY')
-    S3_BUCKET =  os.getenv('S3_BUCKET')
-    S3_KEY = os.getenv('S3_KEY')
-    ENDPOINT_URL = os.getenv('ENDPOINT_URL')
-
-    s3 = boto3.client(
-        "s3",
-        endpoint_url=ENDPOINT_URL,
-        aws_access_key_id=ACCESS_KEY,
-        aws_secret_access_key=SECRET_KEY,
-        region_name="ru-central1",
-    )
-    
-    df_s3 = read_s3_csv(s3, S3_BUCKET, S3_KEY)
-    # Разделяем данные на обучающую, валидационную и тестовую выборки
     df_s3['snapshot_date'] = pd.to_datetime(df_s3['snapshot_date'])
 
     train = df_s3[df_s3['snapshot_date'].dt.month == 3]
@@ -82,7 +61,10 @@ def main():
     X_test = test.drop(columns = ['price', 'listing_id'])
     y_test = test['price']
     
-    # Формируем Pipeline предобработки
+    return X_train, y_train, X_valid, y_valid, X_test, y_test
+
+# Формируем Pipeline предобработки
+def get_pipeline_predobr(X_train):
     chisl_priznaki = X_train.select_dtypes(include = ['float64', 'int64']).columns
     chisl_obr_pipeline = Pipeline([
         ('chisl_propusk', SimpleImputer(strategy = 'median')),
@@ -111,6 +93,34 @@ def main():
     ], remainder='drop'))
     ])
     
+    return full_obr_pipeline
+        
+def main():
+    # Получим переданные в скрипт параметры через Argparser
+    parser = argparse.ArgumentParser(description = 'Сформировать и обучить выбранный Pipeline')
+    parser.add_argument("--params", default = './params/model_best_params.json')
+    args = parser.parse_args()
+    
+    # Загружаем данные из S3
+    load_dotenv('sec_keys.env')
+    SECRET_KEY = os.getenv('SECRET_KEY')
+    ACCESS_KEY = os.getenv('ACCESS_KEY')
+    S3_BUCKET =  os.getenv('S3_BUCKET')
+    S3_KEY = os.getenv('S3_KEY')
+    ENDPOINT_URL = os.getenv('ENDPOINT_URL')
+
+    s3 = boto3.client(
+        "s3",
+        endpoint_url=ENDPOINT_URL,
+        aws_access_key_id=ACCESS_KEY,
+        aws_secret_access_key=SECRET_KEY,
+        region_name="ru-central1",
+    )
+    
+    df_s3 = read_s3_csv(s3, S3_BUCKET, S3_KEY)
+    X_train, y_train, X_valid, y_valid, X_test, y_test = perform_train_valid_test_split(df_s3)
+    
+    full_obr_pipeline = get_pipeline_predobr(X_train)
     # Получим гиперпараметры
     params_dir = Path(args.params)
     with open(params_dir, 'r') as param_file:

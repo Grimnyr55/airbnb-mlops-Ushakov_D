@@ -32,7 +32,7 @@ room_type (str) - тип комнаты;
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Проведение и фиксация экспериментов с MLflow.
+Подготовка тестов с помощью pytest. 
 
 
 # Стуруктура (этапы разработки):
@@ -86,6 +86,8 @@ conda install uvicorn -y
 conda install mlflow -y
 
 conda install optuna -y
+
+conda install pytest -y
 
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
