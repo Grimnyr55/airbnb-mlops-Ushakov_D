@@ -45,7 +45,7 @@ feature/docker-batch - Перенос обучения модели в Python-с
 
 feature/docker-api - Docker API и Docker Compose;
 
-feature/mlflow - Эксперименты с MLflow;
+feature/mlflow - Эксперименты с MLflow (предварительно необходимо получить артефакт модели из 1-й части ДЗ и папку artifacts и data);
 
 feature/tests - Тестирование;
 
