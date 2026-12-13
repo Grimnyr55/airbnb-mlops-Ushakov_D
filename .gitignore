@@ -25,3 +25,4 @@ data/
 # Модели
 *.pkl
 artifacts/
+mlruns/

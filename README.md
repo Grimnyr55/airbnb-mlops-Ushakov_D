@@ -32,7 +32,7 @@ room_type (str) - тип комнаты;
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Формирование полноценного Docker Compose с реализацией Docker API.
+Проведение и фиксация экспериментов с MLflow.
 
 
 # Стуруктура (этапы разработки):
@@ -45,7 +45,7 @@ feature/docker-batch - Перенос обучения модели в Python-с
 
 feature/docker-api - Docker API и Docker Compose;
 
-feature/mlflow - Эксперименты с MLflow;
+feature/mlflow - Эксперименты с MLflow (предварительно необходимо получить артефакт модели из 1-й части ДЗ и папку artifacts и data);
 
 feature/tests - Тестирование;
 
@@ -82,6 +82,10 @@ conda install fastapi -y
 conda install pydantic -y
 
 conda install uvicorn -y
+
+conda install mlflow -y
+
+conda install optuna -y
 
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
