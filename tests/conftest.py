@@ -28,7 +28,7 @@ def split_sample_data(sample_data):
 @pytest.fixture
 def trained_pipeline(split_sample_data):
    X_train, y_train, X_valid, y_valid, X_test, y_test = split_sample_data
-   params = {'random_state': 5}# Возьмём обычные + закрепим random_state
+   params = {'model__random_state': 5}# Возьмём обычные + закрепим random_state
    predobr_pipeline = get_pipeline_predobr(X_train)
    res_pipeline = get_train_fin_pipeleine(predobr_pipeline, params, X_train, y_train)
    return res_pipeline 

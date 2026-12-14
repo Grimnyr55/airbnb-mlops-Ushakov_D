@@ -1,8 +1,7 @@
-from model_training import read_s3_csv, perform_train_valid_test_split
+from model_training import read_s3_csv
 from io import BytesIO
 from unittest.mock import MagicMock
 import pandas as pd
-import pytest
 
 def test_read_s3_csv(sample_data):
    mock_s3 = MagicMock()
@@ -20,7 +19,7 @@ def test_read_s3_csv(sample_data):
    pd.testing.assert_frame_equal(test_df, sample_data)
 
    
-def test_perform_train_valid_test_split(split_sample_data):
+def test_perform_train_valid_test_split(split_sample_data, sample_data):
     X_train, y_train, X_valid, y_valid, X_test, y_test = split_sample_data
     
     assert X_train.shape == (1, 11)
