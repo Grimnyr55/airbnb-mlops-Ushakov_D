@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+from model_training import perform_train_valid_test_split, get_model_metrics, get_train_fin_pipeleine, get_pipeline_predobr
 
 @pytest.fixture
 def sample_data():
@@ -18,3 +19,16 @@ def sample_data():
                         'room_type': ['Entire home/apt', 'Entire home/apt', 'Private room'],
                         'price': [201.6, 147.0, 73.0]
     })
+    
+@pytest.fixture
+def split_sample_data(sample_data):
+    X_train, y_train, X_valid, y_valid, X_test, y_test = perform_train_valid_test_split(sample_data)
+    return X_train, y_train, X_valid, y_valid, X_test, y_test
+
+@pytest.fixture
+def trained_pipeline(split_sample_data):
+   X_train, y_train, X_valid, y_valid, X_test, y_test = split_sample_data
+   params = {'random_state': 5}# Возьмём обычные + закрепим random_state
+   predobr_pipeline = get_pipeline_predobr(X_train)
+   res_pipeline = get_train_fin_pipeleine(predobr_pipeline, params, X_train, y_train)
+   return res_pipeline 

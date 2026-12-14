@@ -14,10 +14,10 @@ def test_get_pipeline_predobr(sample_data):
     # chisl_prizn = train_data.select_dtypes(include = ['float64', 'int64']).columns
     new_data = pd.DataFrame({'bedrooms': [np.nan, np.nan, 2, 4, 6],
                              'room_type': ['rt_1', 'rt_2', 'rt_3', 'rt_4', 'rt_5'],
-                             'neighbourhood_cleansed': ['Croydon', 'Croydon', 'Croydon', 'Haringey', 'Newham']})
+                             'neighbourhood_cleansed': ['Croydon', 'Croydon', 'Croydon', 'Haringey', 'Newham']}) # Из-за неизвестного значения будет warning, но это корректно, так как 
     new_data = test_pipe_pred.transform(new_data)
     podstav_med = test_pipe_pred.named_steps['obr_pipeline'].named_transformers_['chisl_obr'].named_steps['chisl_propusk']
     assert new_data.shape == (5, 3)
     assert np.isnan(new_data).any() == False
     assert podstav_med.statistics_[0] == train_data['bedrooms'].median()
-    # Надо добавить тесты на проверку текстовых тоже
+    assert np.all(np.isfinite(new_data)) # Проверка на то что все текстовые стали числами (ну и в целом у нас остались только числа)

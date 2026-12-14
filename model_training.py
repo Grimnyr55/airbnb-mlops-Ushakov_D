@@ -94,6 +94,17 @@ def get_pipeline_predobr(X_train):
     ])
     
     return full_obr_pipeline
+
+# Обработаем данные (Pipeline'ом) и обучим Pipeline модели
+def get_train_fin_pipeleine(full_obr_pipeline, params, X_train, y_train):
+    itog_pipe = Pipeline([
+        ('obr_priz', full_obr_pipeline),
+        ('model', RandomForestRegressor())
+    ])
+    itog_pipe.set_params(**params)
+    itog_pipe.fit(X_train, y_train)
+    
+    return itog_pipe  
         
 def main():
     # Получим переданные в скрипт параметры через Argparser
@@ -121,18 +132,13 @@ def main():
     X_train, y_train, X_valid, y_valid, X_test, y_test = perform_train_valid_test_split(df_s3)
     
     full_obr_pipeline = get_pipeline_predobr(X_train)
+    
     # Получим гиперпараметры
     params_dir = Path(args.params)
     with open(params_dir, 'r') as param_file:
         best_params = json.load(param_file)
         
-    # Обработаем данные (Pipeline'ом) и обучим Pipeline модели
-    itog_pipe = Pipeline([
-        ('obr_priz', full_obr_pipeline),
-        ('model', RandomForestRegressor())
-    ])
-    itog_pipe.set_params(**best_params)
-    itog_pipe.fit(X_train, y_train)
+    itog_pipe = get_train_fin_pipeleine(full_obr_pipeline, best_params, X_train, y_train)    
     
     # Выгрузим итоговую модель
     output = Path(PATH_MODEL)
