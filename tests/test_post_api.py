@@ -2,7 +2,7 @@ from app import app
 from fastapi.testclient import TestClient
 import numpy as np
 
-def test_post_predict():
+def test_post_predict(): # Надо переписать на изолированный
     zapr_data = ({"snapshot_date": "2026-12-06",
                   "latitude": 52.65,
                   "longitude": -0.12,
@@ -22,7 +22,6 @@ def test_post_predict():
         app_response = client.post('/predict',
                                    json = zapr_data)
         
-        print(app_response.status_code)
         assert app_response.status_code == 200
         resp_body = app_response.json()
         assert np.all(np.isfinite(resp_body['price']))

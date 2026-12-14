@@ -96,6 +96,8 @@ python -m ipykernel install --user --name mlops26_UD
 
 docker compose up --build
 
+python -m pytest
+
 # Пример запроса
 ```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
