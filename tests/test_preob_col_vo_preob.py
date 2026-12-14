@@ -15,7 +15,6 @@ def test_get_pipeline_predobr():
     new_data = pd.DataFrame({'bedrooms': [np.nan, np.nan, 2, 4, 6],
                              'room_type': ['rt_1', 'rt_2', 'rt_3', 'rt_4', 'rt_5'],
                              'neighbourhood_cleansed': ['Croydon', 'Croydon', 'Croydon', 'Haringey', 'Newham']}) 
-    # Из-за неизвестного значения будут warning'ы, но это корректно, так как мы настроили такое поведение ещё на обучении 
     new_data = test_pipe_pred.transform(new_data)
     podstav_med = test_pipe_pred.named_steps['obr_pipeline'].named_transformers_['chisl_obr'].named_steps['chisl_propusk']
     assert new_data.shape == (5, 3)
