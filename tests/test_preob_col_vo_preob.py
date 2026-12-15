@@ -11,7 +11,6 @@ def test_get_pipeline_predobr():
     train_targets = pd.Series([200.4, 140.0, 70.1, 25.5, 80.6, 100.0, 115.0])
     test_pipe_pred = get_pipeline_predobr(train_data)
     test_pipe_pred.fit(train_data, train_targets)
-    # chisl_prizn = train_data.select_dtypes(include = ['float64', 'int64']).columns
     new_data = pd.DataFrame({'bedrooms': [np.nan, np.nan, 2, 4, 6],
                              'room_type': ['rt_1', 'rt_2', 'rt_3', 'rt_4', 'rt_5'],
                              'neighbourhood_cleansed': ['Croydon', 'Croydon', 'Croydon', 'Haringey', 'Newham']}) 
