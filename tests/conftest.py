@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from model_training import perform_train_valid_test_split, get_model_metrics, get_train_fin_pipeleine, get_pipeline_predobr
+from model_training import perform_train_valid_test_split, get_train_fin_pipeleine, get_pipeline_predobr
 
 @pytest.fixture
 def sample_data():
