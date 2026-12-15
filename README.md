@@ -32,8 +32,9 @@ room_type (str) - тип комнаты;
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Проведение и фиксация экспериментов с MLflow.
+Подготовка тестов с помощью pytest. 
 
+(Из-за неизвестных на тренйе значений столбцов будут warning'ы, но это корректно, так как мы настроили такое поведение ещё на обучении (handle_unknown = 'ignore')) 
 
 # Стуруктура (этапы разработки):
 
@@ -87,11 +88,15 @@ conda install mlflow -y
 
 conda install optuna -y
 
+conda install pytest -y
+
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
 python -m ipykernel install --user --name mlops26_UD
 
 docker compose up --build
+
+python -m pytest
 
 # Пример запроса
 ```bash
