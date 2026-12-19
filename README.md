@@ -32,7 +32,7 @@ room_type (str) - тип комнаты;
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Настройка CI с GitHub Actions.
+Подготовка streamlit приложения. И финальная сдача проекта! (ура!!!)
 
 # Стуруктура (этапы разработки):
 
@@ -88,6 +88,8 @@ conda install optuna -y
 
 conda install pytest -y
 
+conda install streamlit -y
+
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
 python -m ipykernel install --user --name mlops26_UD
@@ -96,7 +98,13 @@ docker compose up --build
 
 python -m pytest
 
-# Пример запроса
+python -m streamlit run streamlit_app.py
+
+# Сноска про запуск streamlit-приложения:
+
+Для запуска приложения необходим файл valid_pred.csv (есть в репозитории), в котором хранятся базовые предсказания модели (выбрана валидационная выборка).
+
+# Пример запроса к API
 ```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
 ```

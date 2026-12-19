@@ -1,0 +1,4 @@
+listing_id,snapshot_date,latitude,longitude,accommodates,bathrooms,bedrooms,beds,minimum_nights,neighbourhood_cleansed,property_type,room_type,price
+846381013872498937,2026-09-17,51.59954,-0.0645,6,1.5,3.0,4.0,2.0,Haringey,Entire home,Entire home/apt,201.6
+1297347987655075325,2026-03-21,51.51739757883649,0.0129532719033269,4,1.0,1.0,2.0,3.0,Newham,Entire rental unit,Entire home/apt,147.0
+1230990949123993577,2026-06-19,51.37153485578524,-0.0975509360432624,2,1.0,,1.0,1.0,Croydon,Private room in rental unit,Private room,73.0
