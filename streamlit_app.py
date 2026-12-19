@@ -51,7 +51,7 @@ with ocen_raspr:
     data_to_pred = pd.read_csv(file_to_pred)
     base_pred = pd.read_csv('valid_pred.csv')
     
-    filter_too_big = st.toggle('Ограничить экстремально большие значения цены и предсказаний для графиков ( <= выбранного процентиля)', value = False)
+    filter_too_big = st.toggle('Ограничить экстремально большие значения реальной цены и предсказаний для графиков ( <= выбранного процентиля)', value = False)
     vib_precent = st.selectbox('Размер процентиля ()', [95, 90, 85])
     if filter_too_big:
         p_price_new = data_to_pred['price'].quantile(vib_precent / 100)
