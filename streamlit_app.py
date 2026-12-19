@@ -37,7 +37,7 @@ def viz_scatter_pred_real(df, viborka, cvet):
 
             
 st.set_page_config(page_title = 'Streamlit-приложение Ушакова Дениса', layout = 'wide')
-st.title('Анлиз результата инференса модели предсказания цены аренды по датасету Airbnb London')
+st.title('Анализ результатов инференса модели предсказания цены аренды по датасету Airbnb London')
 
 ocen_raspr, ocen_kach_preds = st.tabs(['Оценка распределений предсказаний', 'Оценка качества предсказаний'])
 with ocen_raspr:
@@ -51,8 +51,8 @@ with ocen_raspr:
     data_to_pred = pd.read_csv(file_to_pred)
     base_pred = pd.read_csv('valid_pred.csv')
     
-    filter_too_big = st.toggle('Ограничить экстремально большие значения цены и предсказаний для графиков ( <= выбранного прецентиля)', value = False)
-    vib_precent = st.selectbox('Размер перцентиля ()', [95, 90, 85])
+    filter_too_big = st.toggle('Ограничить экстремально большие значения цены и предсказаний для графиков ( <= выбранного процентиля)', value = False)
+    vib_precent = st.selectbox('Размер процентиля ()', [95, 90, 85])
     if filter_too_big:
         p_price_new = data_to_pred['price'].quantile(vib_precent / 100)
         p_pred_new = data_to_pred['pred_price'].quantile(vib_precent / 100)
