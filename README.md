@@ -32,7 +32,7 @@ room_type (str) - тип комнаты;
 price (float64) - цена за день в местной валюте;
 
 # Текущая задача
-Настройка CI с GitHub Actions.
+Подготовка streamlit приложения. И финальная сдача проекта! (ура!!!)
 
 # Стуруктура (этапы разработки):
 
@@ -87,6 +87,8 @@ conda install mlflow -y
 conda install optuna -y
 
 conda install pytest -y
+
+conda install streamlit -y
 
 (или, лучше устновить библиотеки через - pip install -r requirements.txt)
 
