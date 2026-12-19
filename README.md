@@ -98,6 +98,8 @@ docker compose up --build
 
 python -m pytest
 
+python -m streamlit run streamlit_app.py 
+
 # Пример запроса
 ```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
