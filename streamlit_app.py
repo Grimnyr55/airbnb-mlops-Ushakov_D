@@ -6,7 +6,7 @@ from model_training import get_model_metrics
 
 def place_stat(df):
     colvo_f, mean_f, median_f, std_f = st.columns(4)
-    colvo_f.metric('Количество строк', df.shape[0])
+    colvo_f.metric('Количество объектов', df.shape[0])
     mean_f.metric('Среднее предсказание', round(df['pred_price'].mean(), 1))
     median_f.metric('Медианное предсказание', round(df['pred_price'].median(), 1))
     std_f.metric('Стандартное отклонение предсказаний', round(df['pred_price'].std(), 3))
