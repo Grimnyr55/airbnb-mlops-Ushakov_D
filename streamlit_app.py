@@ -33,10 +33,11 @@ def viz_scatter_pred_real(df, viborka, cvet):
     ax.set_ylabel('Реальная цена', fontsize = 6)
 
     st.pyplot(fig)
+    plt.close(fig)
 
             
 st.set_page_config(page_title = 'Streamlit-приложение Ушакова Дениса', layout = 'wide')
-st.title('Анлиз результата инференса модели предсказания цен аренды по датасету airbnb-London')
+st.title('Анлиз результата инференса модели предсказания цены аренды по датасету Airbnb London')
 
 ocen_raspr, ocen_kach_preds = st.tabs(['Оценка распределений предсказаний', 'Оценка качества предсказаний'])
 with ocen_raspr:
@@ -44,7 +45,7 @@ with ocen_raspr:
     file_to_pred = st.file_uploader('Добавьте нужный CSV', type = ['csv'])
     
     if file_to_pred is None:
-        st.warning('Добавьте csv файл')
+        st.warning("Добавьте csv файл. В нём должны быть колонки 'pred_price' (предсказания модели) и 'price' (реальные цены)")
         st.stop()
         
     data_to_pred = pd.read_csv(file_to_pred)

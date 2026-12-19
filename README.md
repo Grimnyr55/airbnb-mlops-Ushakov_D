@@ -98,9 +98,13 @@ docker compose up --build
 
 python -m pytest
 
-python -m streamlit run streamlit_app.py 
+python -m streamlit run streamlit_app.py
 
-# Пример запроса
+# Сноска про запуск streamlit-приложения:
+
+Для запуска приложения необходим файл valid_pred.csv (есть в репозитории), в котором хранятся базовые предсказания модели (выбрана валидационная выборка).
+
+# Пример запроса к API
 ```bash
 curl http://localhost:9052/predict -H "Content-Type: application/json" --data-binary "@example_zapr.json"
 ```
